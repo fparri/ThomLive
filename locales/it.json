@@ -1,0 +1,194 @@
+{
+  "meta": {
+    "title": "ThomLive",
+    "description": "Classifica live dell'indice Thom dei comuni entro 70 km, con legenda chiara del disagio da caldo."
+  },
+  "topbar": {
+    "brandHome": "ThomLive home",
+    "brandEyebrow": "Indice Thom live",
+    "connectionTitle": "Stato connessione",
+    "online": "Online",
+    "offline": "Offline",
+    "languageLabel": "Lingua UI"
+  },
+  "hero": {
+    "eyebrow": "Raggio fisso 70 km · comuni amministrativi",
+    "title": "Trova dove il caldo pesa davvero.",
+    "description": "ThomLive ordina i comuni vicini per disagio percepito, combinando temperatura e umidità live in un indice leggibile a colpo d’occhio.",
+    "visualCaption": "Caldo · sollievo · Thom"
+  },
+  "search": {
+    "label": "Cerca località",
+    "placeholder": "Es. Rimini, Bologna, Cesena...",
+    "clear": "Cancella ricerca",
+    "suggestionFallback": "Comune"
+  },
+  "actions": {
+    "refresh": "Aggiorna live",
+    "geo": "Usa posizione attuale",
+    "install": "Installa app"
+  },
+  "modeNote": "Solo comuni amministrativi: niente frazioni, quartieri o località minori.",
+  "summary": {
+    "eyebrow": "Centro ricerca",
+    "scoreAria": "Indice Thom selezionato",
+    "updatedNow": "ora",
+    "offlineSuffix": "dati salvati offline",
+    "municipalities": "{count} comuni",
+    "truncated": "{used} di {total} comuni OSM",
+    "updatedAt": "aggiornato {time}",
+    "areaPeak": "picco area {score} a {place}",
+    "shownValuePeak": "valore mostrato: picco area a {place}",
+    "selectedScoreLabel": "Comune selezionato · #{rank}",
+    "areaPeakScoreLabel": "Picco area · {place}",
+    "selectedAria": "Indice Thom del comune selezionato {place}",
+    "areaPeakAria": "Indice Thom massimo dell’area"
+  },
+  "map": {
+    "eyebrow": "Mappa geolocalizzata",
+    "title": "Disagio e comuni più freschi",
+    "controlsAria": "Controlli mappa",
+    "reliefToggle": "Scenario",
+    "heatToggle": "Disagio",
+    "pointsToggle": "Punti",
+    "canvasAria": "Mappa calore e comuni di scampo indice Thom",
+    "statusInitial": "La mappa viene aggiornata insieme alla classifica.",
+    "legendAria": "Legenda mappa",
+    "legendComfort": "Benessere",
+    "legendHeat": "Disagio",
+    "legendCenter": "Centro",
+    "notLoaded": "Mappa non caricata: verifica la connessione alle librerie Leaflet.",
+    "centerSearch": "Centro ricerca",
+    "centerRadius": "Centro del raggio di 70 km",
+    "heatmapUnavailable": "heatmap non disponibile",
+    "reliefStatus": "{heat} · {relief}{fallback}",
+    "heatPlaces": "{count} comuni con disagio",
+    "noHeatPlaces": "nessun comune con disagio moderato o superiore",
+    "reliefPlaces": "{count} comuni sotto 24 · migliore {score} a {place}",
+    "noReliefPlaces": "nessun comune sotto Thom 24.0",
+    "heatStatus": "{heat}{fallback}",
+    "heatPlacesWithMax": "{count} comuni con Thom ≥ 24 · massimo {score} a {place}",
+    "noHeatOverThreshold": "Nessuna zona con Thom ≥ 24 nel raggio selezionato",
+    "pointsStatus": "Punti su {count} comuni · massimo {maxScore} a {maxPlace} · minimo {minScore} a {minPlace}"
+  },
+  "relief": {
+    "eyebrow": "Comuni più vivibili",
+    "title": "Dove il disagio cala",
+    "legendAria": "Legenda comuni più vivibili",
+    "legendComfort": "Benessere",
+    "legendLow": "Lieve",
+    "noPlaces": "Nessun comune sotto Thom 24.0: il valore meno critico è {score} a {place}.",
+    "noData": "Nessun dato disponibile per valutare comuni di scampo.",
+    "note": "Evidenziati {count} comuni sotto Thom 24.0: blu = benessere, verde = disagio lieve ma più gestibile delle aree calde.",
+    "clearComfort": "Benessere netto",
+    "lowDiscomfort": "Disagio lieve: meglio delle zone calde",
+    "presentDiscomfort": "Disagio presente",
+    "needsCheck": "Dato da verificare"
+  },
+  "state": {
+    "readyTitle": "Pronto per il calcolo live",
+    "readyMessage": "Digita una località e seleziona un risultato. L’app considera i comuni amministrativi da OpenStreetMap/Overpass e recupera temperatura e umidità live da Open-Meteo.",
+    "calculatingTitle": "Calcolo classifica live",
+    "calculatingMessage": "Sto cercando i comuni entro 70 km e recuperando temperatura e umidità live.",
+    "liveUnavailableTitle": "Live non disponibile",
+    "liveUnavailableMessage": "{error} Ho mostrato l’ultima classifica salvata sul dispositivo.",
+    "rankingErrorTitle": "Impossibile generare la classifica",
+    "noMunicipalityTitle": "Nessun comune trovato",
+    "noMunicipalityMessage": "Overpass non ha restituito comuni nel raggio di 70 km per questo punto.",
+    "geoUnsupportedTitle": "Geolocalizzazione non supportata",
+    "geoUnsupportedMessage": "Il browser non permette di recuperare la posizione attuale.",
+    "geoLoadingTitle": "Recupero posizione",
+    "geoLoadingMessage": "Il browser sta rilevando le coordinate del dispositivo.",
+    "geoUnavailableTitle": "Posizione non disponibile",
+    "geoUnavailableMessage": "Permesso negato o segnale GPS non disponibile."
+  },
+  "ranking": {
+    "eyebrow": "Classifica live",
+    "title": "Comuni entro 70 km",
+    "legendAria": "Legenda disagio Thom",
+    "centerRank": "#{rank} · centro ricerca",
+    "rank": "#{rank}",
+    "loadingTitle": "Caricamento",
+    "loadingSubtitle": "meteo live...",
+    "weatherUpdated": "Meteo {time} · {level}",
+    "weatherFallback": "live"
+  },
+  "thomInfo": {
+    "eyebrow": "Guida rapida",
+    "title": "Cosa sono gli indici Thom",
+    "body1": "L’indice Thom, noto anche come Discomfort Index, stima il disagio termico percepito combinando temperatura dell’aria e umidità relativa. A parità di temperatura, più umidità significa evaporazione del sudore meno efficace e quindi maggiore disagio.",
+    "formulaLabel": "Formula usata",
+    "formula": "Thom = T − (0,55 − 0,0055 × UR) × (T − 14,5)",
+    "formulaNote": "T è la temperatura in °C; UR è l’umidità relativa in percentuale. I colori sotto sono gli stessi usati in classifica, badge e mappa.",
+    "scaleAria": "Legenda colori indice Thom"
+  },
+  "scale": {
+    "noneRange": "< 21",
+    "noneTitle": "Benessere",
+    "noneText": "Nessun disagio rilevante: area più favorevole.",
+    "lowRange": "21–23,9",
+    "lowTitle": "Disagio lieve",
+    "lowText": "Attenzione leggera: possibile fastidio per soggetti sensibili.",
+    "mediumRange": "24–26,9",
+    "mediumTitle": "Disagio moderato",
+    "mediumText": "Situazione da caldo percepito evidente.",
+    "highRange": "27–28,9",
+    "highTitle": "Disagio forte",
+    "highText": "Condizioni pesanti: conviene ridurre esposizione e sforzi.",
+    "extremeRange": "≥ 29",
+    "extremeTitle": "Disagio molto forte",
+    "extremeText": "Condizioni critiche, soprattutto per anziani, fragili e attività all’aperto."
+  },
+  "levels": {
+    "none": "Benessere",
+    "low": "Disagio lieve",
+    "medium": "Disagio moderato",
+    "high": "Disagio forte",
+    "extreme": "Disagio molto forte",
+    "index": "Indice Thom"
+  },
+  "placeTypes": {
+    "municipality": "comune",
+    "selected": "comune scelto",
+    "city": "comune",
+    "town": "comune",
+    "village": "comune",
+    "default": "comune"
+  },
+  "places": {
+    "selectedDefault": "Comune selezionato",
+    "currentPosition": "Posizione attuale",
+    "lastMunicipality": "Ultimo comune"
+  },
+  "weatherCodes": {
+    "0": "sereno",
+    "1": "prevalentemente sereno",
+    "2": "parzialmente nuvoloso",
+    "3": "coperto",
+    "45": "nebbia",
+    "48": "nebbia con brina",
+    "51": "pioviggine leggera",
+    "53": "pioviggine moderata",
+    "55": "pioviggine intensa",
+    "61": "pioggia leggera",
+    "63": "pioggia moderata",
+    "65": "pioggia intensa",
+    "71": "neve leggera",
+    "73": "neve moderata",
+    "75": "neve intensa",
+    "80": "rovesci leggeri",
+    "81": "rovesci moderati",
+    "82": "rovesci violenti",
+    "95": "temporale",
+    "96": "temporale con grandine",
+    "99": "temporale con grandine forte",
+    "unknown": "codice meteo {code}"
+  },
+  "errors": {
+    "invalidServerResponse": "Risposta non valida dal server ({status}).",
+    "server": "Errore server ({status})."
+  },
+  "units": {
+    "relativeHumidityShort": "UR"
+  }
+}

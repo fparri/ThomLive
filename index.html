@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#075985">
+  <meta name="description" content="Classifica live dell'indice Thom dei comuni entro 70 km, con legenda chiara del disagio da caldo." data-i18n-attr="content:meta.description">
+  <title data-i18n="meta.title">ThomLive</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/icons/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="ThomLive home" data-i18n-attr="aria-label:topbar.brandHome">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/icons/icon-192.png" alt="" width="192" height="192"></span>
+        <span>
+          <span class="eyebrow" data-i18n="topbar.brandEyebrow">Indice Thom live</span>
+          <span class="brand-title">ThomLive</span>
+        </span>
+      </a>
+      <div class="top-actions">
+        <label class="sr-only" for="languageSelect" data-i18n="topbar.languageLabel">Lingua UI</label>
+        <select class="language-select" id="languageSelect" aria-label="Lingua UI" data-i18n-attr="aria-label:topbar.languageLabel"></select>
+        <div class="connection-pill" id="connectionPill" title="Stato connessione" data-i18n-attr="title:topbar.connectionTitle">
+          <span class="dot"></span>
+          <span id="connectionText" data-i18n="topbar.online">Online</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-card" aria-labelledby="searchTitle">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="hero.eyebrow">Raggio fisso 70 km · comuni amministrativi</p>
+          <h1 id="searchTitle" data-i18n="hero.title">Trova dove il caldo pesa davvero.</h1>
+          <p data-i18n="hero.description">ThomLive ordina i comuni vicini per disagio percepito, combinando temperatura e umidità live in un indice leggibile a colpo d’occhio.</p>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <img src="assets/app-icon.png" alt="" width="512" height="512" loading="eager" decoding="async">
+          <span data-i18n="hero.visualCaption">Caldo · sollievo · Thom</span>
+        </div>
+
+        <div class="search-panel">
+          <div class="search-box">
+            <label class="sr-only" for="locationInput" data-i18n="search.label">Cerca località</label>
+            <div class="input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.7 4a6.7 6.7 0 0 1 5.32 10.78l3.1 3.1a.88.88 0 0 1-1.24 1.24l-3.1-3.1A6.7 6.7 0 1 1 10.7 4Zm0 1.75a4.95 4.95 0 1 0 0 9.9 4.95 4.95 0 0 0 0-9.9Z"/></svg>
+              <input id="locationInput" type="search" placeholder="Es. Rimini, Bologna, Cesena..." autocomplete="off" spellcheck="false" data-i18n-attr="placeholder:search.placeholder">
+              <button class="clear-btn" id="clearBtn" type="button" aria-label="Cancella ricerca" data-i18n-attr="aria-label:search.clear">×</button>
+            </div>
+            <div class="suggestions" id="suggestions" hidden></div>
+          </div>
+
+          <div class="actions-row">
+            <button class="primary-btn" id="refreshBtn" type="button" disabled>
+              <span data-i18n="actions.refresh">Aggiorna live</span>
+            </button>
+            <button class="ghost-btn" id="geoBtn" type="button">
+              <span data-i18n="actions.geo">Usa posizione attuale</span>
+            </button>
+            <button class="ghost-btn install-btn" id="installBtn" type="button" hidden>
+              <span data-i18n="actions.install">Installa app</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mode-note" role="note" data-i18n="modeNote">
+          Solo comuni amministrativi: niente frazioni, quartieri o località minori.
+        </div>
+      </section>
+
+      <section class="summary-card" id="summaryCard" hidden>
+        <div>
+          <p class="eyebrow" data-i18n="summary.eyebrow">Centro ricerca</p>
+          <h2 id="summaryTitle">—</h2>
+          <p id="summaryMeta">—</p>
+        </div>
+        <div class="top-score" id="topScore" aria-label="Indice Thom selezionato" data-i18n-attr="aria-label:summary.scoreAria">—</div>
+      </section>
+
+      <section class="map-section" id="mapSection" hidden aria-labelledby="mapTitle">
+        <div class="section-head map-head">
+          <div>
+            <p class="eyebrow" data-i18n="map.eyebrow">Mappa geolocalizzata</p>
+            <h2 id="mapTitle" data-i18n="map.title">Disagio e comuni più freschi</h2>
+          </div>
+          <div class="map-actions" aria-label="Controlli mappa" data-i18n-attr="aria-label:map.controlsAria">
+            <button class="map-chip active" id="reliefToggle" type="button" aria-pressed="true" data-i18n="map.reliefToggle">Scenario</button>
+            <button class="map-chip" id="heatToggle" type="button" aria-pressed="false" data-i18n="map.heatToggle">Disagio</button>
+            <button class="map-chip" id="pointsToggle" type="button" aria-pressed="false" data-i18n="map.pointsToggle">Punti</button>
+          </div>
+        </div>
+        <div class="map-card">
+          <div id="mapCanvas" class="map-canvas" role="region" aria-label="Mappa calore e comuni di scampo indice Thom" data-i18n-attr="aria-label:map.canvasAria"></div>
+          <div class="map-status" id="mapStatus" data-i18n="map.statusInitial">La mappa viene aggiornata insieme alla classifica.</div>
+          <div class="map-legend" aria-label="Legenda mappa" data-i18n-attr="aria-label:map.legendAria">
+            <span><i class="legend-swatch swatch-comfort"></i><span data-i18n="map.legendComfort">Benessere</span></span>
+            <span><i class="legend-swatch swatch-heat"></i><span data-i18n="map.legendHeat">Disagio</span></span>
+            <span><i class="legend-swatch swatch-center"></i><span data-i18n="map.legendCenter">Centro</span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="relief-section" id="reliefSection" hidden aria-labelledby="reliefTitle">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="relief.eyebrow">Comuni più vivibili</p>
+            <h2 id="reliefTitle" data-i18n="relief.title">Dove il disagio cala</h2>
+          </div>
+          <div class="legend" aria-label="Legenda comuni più vivibili" data-i18n-attr="aria-label:relief.legendAria">
+            <span><i class="legend-dot none"></i><span data-i18n="relief.legendComfort">Benessere</span></span>
+            <span><i class="legend-dot low"></i><span data-i18n="relief.legendLow">Lieve</span></span>
+          </div>
+        </div>
+        <div class="relief-grid" id="reliefGrid"></div>
+        <p class="relief-note" id="reliefNote"></p>
+      </section>
+
+      <section class="state-card" id="stateCard">
+        <div class="empty-icon app-empty-icon" aria-hidden="true"><img src="assets/icons/icon-192.png" alt="" width="192" height="192"></div>
+        <h2 data-i18n="state.readyTitle">Pronto per il calcolo live</h2>
+        <p data-i18n="state.readyMessage">Digita una località e seleziona un risultato. L’app considera i comuni amministrativi da OpenStreetMap/Overpass e recupera temperatura e umidità live da Open-Meteo.</p>
+      </section>
+
+      <section class="ranking-section" id="rankingSection" hidden>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="ranking.eyebrow">Classifica live</p>
+            <h2 data-i18n="ranking.title">Comuni entro 70 km</h2>
+          </div>
+          <div class="legend level-legend" aria-label="Legenda disagio Thom" data-i18n-attr="aria-label:ranking.legendAria">
+            <span><i class="legend-dot none"></i><span data-i18n="levels.none">Benessere</span></span>
+            <span><i class="legend-dot low"></i><span data-i18n="levels.low">Lieve</span></span>
+            <span><i class="legend-dot medium"></i><span data-i18n="levels.medium">Moderato</span></span>
+            <span><i class="legend-dot high"></i><span data-i18n="levels.high">Forte</span></span>
+            <span><i class="legend-dot extreme"></i><span data-i18n="levels.extreme">Molto forte</span></span>
+          </div>
+        </div>
+        <div class="ranking-grid" id="rankingGrid"></div>
+      </section>
+
+      <section class="thom-info" aria-labelledby="thomInfoTitle">
+        <div class="info-copy">
+          <p class="eyebrow" data-i18n="thomInfo.eyebrow">Guida rapida</p>
+          <h2 id="thomInfoTitle" data-i18n="thomInfo.title">Cosa sono gli indici Thom</h2>
+          <p data-i18n="thomInfo.body1">L’indice Thom, noto anche come Discomfort Index, stima il disagio termico percepito combinando temperatura dell’aria e umidità relativa. A parità di temperatura, più umidità significa evaporazione del sudore meno efficace e quindi maggiore disagio.</p>
+          <p class="formula"><span data-i18n="thomInfo.formulaLabel">Formula usata</span><strong data-i18n="thomInfo.formula">Thom = T − (0,55 − 0,0055 × UR) × (T − 14,5)</strong></p>
+          <p class="formula-note" data-i18n="thomInfo.formulaNote">T è la temperatura in °C; UR è l’umidità relativa in percentuale. I colori sotto sono gli stessi usati in classifica, badge e mappa.</p>
+        </div>
+
+        <div class="scale-card" aria-label="Legenda colori indice Thom" data-i18n-attr="aria-label:thomInfo.scaleAria">
+          <article class="scale-item scale-none">
+            <span class="scale-range" data-i18n="scale.noneRange">&lt; 21</span>
+            <strong data-i18n="scale.noneTitle">Benessere</strong>
+            <p data-i18n="scale.noneText">Nessun disagio rilevante: area più favorevole.</p>
+          </article>
+          <article class="scale-item scale-low">
+            <span class="scale-range" data-i18n="scale.lowRange">21–23,9</span>
+            <strong data-i18n="scale.lowTitle">Disagio lieve</strong>
+            <p data-i18n="scale.lowText">Attenzione leggera: possibile fastidio per soggetti sensibili.</p>
+          </article>
+          <article class="scale-item scale-medium">
+            <span class="scale-range" data-i18n="scale.mediumRange">24–26,9</span>
+            <strong data-i18n="scale.mediumTitle">Disagio moderato</strong>
+            <p data-i18n="scale.mediumText">Situazione da caldo percepito evidente.</p>
+          </article>
+          <article class="scale-item scale-high">
+            <span class="scale-range" data-i18n="scale.highRange">27–28,9</span>
+            <strong data-i18n="scale.highTitle">Disagio forte</strong>
+            <p data-i18n="scale.highText">Condizioni pesanti: conviene ridurre esposizione e sforzi.</p>
+          </article>
+          <article class="scale-item scale-extreme">
+            <span class="scale-range" data-i18n="scale.extremeRange">≥ 29</span>
+            <strong data-i18n="scale.extremeTitle">Disagio molto forte</strong>
+            <p data-i18n="scale.extremeText">Condizioni critiche, soprattutto per anziani, fragili e attività all’aperto.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <template id="placeCardTemplate">
+    <article class="place-card">
+      <div class="rank">#1</div>
+      <div class="place-main">
+        <h3 class="place-name">Nome</h3>
+        <p class="place-sub">0 km · comune</p>
+      </div>
+      <div class="thom-badge">0.0</div>
+      <div class="metrics">
+        <span class="metric temp">0°C</span>
+        <span class="metric humidity">0%</span>
+        <span class="metric weather">—</span>
+      </div>
+      <p class="updated">Aggiornato —</p>
+    </article>
+  </template>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

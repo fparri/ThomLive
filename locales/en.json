@@ -1,0 +1,194 @@
+{
+  "meta": {
+    "title": "ThomLive",
+    "description": "Live Thom index ranking for municipalities within 70 km, with a clear heat-discomfort legend."
+  },
+  "topbar": {
+    "brandHome": "ThomLive home",
+    "brandEyebrow": "Live Thom index",
+    "connectionTitle": "Connection status",
+    "online": "Online",
+    "offline": "Offline",
+    "languageLabel": "UI language"
+  },
+  "hero": {
+    "eyebrow": "Fixed 70 km radius · administrative municipalities",
+    "title": "Find where heat really weighs on you.",
+    "description": "ThomLive ranks nearby municipalities by perceived heat discomfort, combining live temperature and humidity into an index you can read at a glance.",
+    "visualCaption": "Heat · relief · Thom"
+  },
+  "search": {
+    "label": "Search location",
+    "placeholder": "E.g. Rimini, Bologna, Cesena...",
+    "clear": "Clear search",
+    "suggestionFallback": "Municipality"
+  },
+  "actions": {
+    "refresh": "Refresh live",
+    "geo": "Use current location",
+    "install": "Install app"
+  },
+  "modeNote": "Administrative municipalities only: no hamlets, districts or minor localities.",
+  "summary": {
+    "eyebrow": "Search center",
+    "scoreAria": "Selected Thom index",
+    "updatedNow": "now",
+    "offlineSuffix": "offline saved data",
+    "municipalities": "{count} municipalities",
+    "truncated": "{used} of {total} OSM municipalities",
+    "updatedAt": "updated {time}",
+    "areaPeak": "area peak {score} in {place}",
+    "shownValuePeak": "shown value: area peak in {place}",
+    "selectedScoreLabel": "Selected municipality · #{rank}",
+    "areaPeakScoreLabel": "Area peak · {place}",
+    "selectedAria": "Thom index for selected municipality {place}",
+    "areaPeakAria": "Highest Thom index in the area"
+  },
+  "map": {
+    "eyebrow": "Geolocated map",
+    "title": "Discomfort and cooler municipalities",
+    "controlsAria": "Map controls",
+    "reliefToggle": "Scenario",
+    "heatToggle": "Discomfort",
+    "pointsToggle": "Points",
+    "canvasAria": "Heat and relief municipalities map for the Thom index",
+    "statusInitial": "The map updates together with the ranking.",
+    "legendAria": "Map legend",
+    "legendComfort": "Comfort",
+    "legendHeat": "Discomfort",
+    "legendCenter": "Center",
+    "notLoaded": "Map not loaded: check the connection to the Leaflet libraries.",
+    "centerSearch": "Search center",
+    "centerRadius": "Center of the 70 km radius",
+    "heatmapUnavailable": "heatmap unavailable",
+    "reliefStatus": "{heat} · {relief}{fallback}",
+    "heatPlaces": "{count} municipalities with discomfort",
+    "noHeatPlaces": "no municipalities with moderate or higher discomfort",
+    "reliefPlaces": "{count} municipalities below 24 · best {score} in {place}",
+    "noReliefPlaces": "no municipality below Thom 24.0",
+    "heatStatus": "{heat}{fallback}",
+    "heatPlacesWithMax": "{count} municipalities with Thom ≥ 24 · max {score} in {place}",
+    "noHeatOverThreshold": "No area with Thom ≥ 24 within the selected radius",
+    "pointsStatus": "Points over {count} municipalities · max {maxScore} in {maxPlace} · min {minScore} in {minPlace}"
+  },
+  "relief": {
+    "eyebrow": "Most livable municipalities",
+    "title": "Where discomfort drops",
+    "legendAria": "Most livable municipalities legend",
+    "legendComfort": "Comfort",
+    "legendLow": "Mild",
+    "noPlaces": "No municipality below Thom 24.0: the least critical value is {score} in {place}.",
+    "noData": "No data available to evaluate relief municipalities.",
+    "note": "Highlighted {count} municipalities below Thom 24.0: blue = comfort, green = mild discomfort but more manageable than hot areas.",
+    "clearComfort": "Clear comfort",
+    "lowDiscomfort": "Mild discomfort: better than hot areas",
+    "presentDiscomfort": "Discomfort present",
+    "needsCheck": "Data to check"
+  },
+  "state": {
+    "readyTitle": "Ready for the live calculation",
+    "readyMessage": "Type a location and select a result. The app uses administrative municipalities from OpenStreetMap/Overpass and retrieves live temperature and humidity from Open-Meteo.",
+    "calculatingTitle": "Calculating live ranking",
+    "calculatingMessage": "Searching municipalities within 70 km and retrieving live temperature and humidity.",
+    "liveUnavailableTitle": "Live data unavailable",
+    "liveUnavailableMessage": "{error} I displayed the last ranking saved on this device.",
+    "rankingErrorTitle": "Unable to generate the ranking",
+    "noMunicipalityTitle": "No municipality found",
+    "noMunicipalityMessage": "Overpass did not return municipalities within 70 km for this point.",
+    "geoUnsupportedTitle": "Geolocation not supported",
+    "geoUnsupportedMessage": "The browser cannot retrieve the current position.",
+    "geoLoadingTitle": "Getting location",
+    "geoLoadingMessage": "The browser is detecting the device coordinates.",
+    "geoUnavailableTitle": "Location unavailable",
+    "geoUnavailableMessage": "Permission denied or GPS signal unavailable."
+  },
+  "ranking": {
+    "eyebrow": "Live ranking",
+    "title": "Municipalities within 70 km",
+    "legendAria": "Thom discomfort legend",
+    "centerRank": "#{rank} · search center",
+    "rank": "#{rank}",
+    "loadingTitle": "Loading",
+    "loadingSubtitle": "live weather...",
+    "weatherUpdated": "Weather {time} · {level}",
+    "weatherFallback": "live"
+  },
+  "thomInfo": {
+    "eyebrow": "Quick guide",
+    "title": "What the Thom index means",
+    "body1": "The Thom index, also known as the Discomfort Index, estimates perceived thermal discomfort by combining air temperature and relative humidity. At the same temperature, higher humidity makes sweat evaporation less effective and therefore increases discomfort.",
+    "formulaLabel": "Formula used",
+    "formula": "Thom = T − (0.55 − 0.0055 × RH) × (T − 14.5)",
+    "formulaNote": "T is temperature in °C; RH is relative humidity as a percentage. The colors below are the same ones used in the ranking, badges and map.",
+    "scaleAria": "Thom index color legend"
+  },
+  "scale": {
+    "noneRange": "< 21",
+    "noneTitle": "Comfort",
+    "noneText": "No relevant discomfort: more favorable area.",
+    "lowRange": "21–23.9",
+    "lowTitle": "Mild discomfort",
+    "lowText": "Light caution: possible discomfort for sensitive people.",
+    "mediumRange": "24–26.9",
+    "mediumTitle": "Moderate discomfort",
+    "mediumText": "Clearly noticeable perceived heat.",
+    "highRange": "27–28.9",
+    "highTitle": "Strong discomfort",
+    "highText": "Heavy conditions: reduce exposure and physical effort.",
+    "extremeRange": "≥ 29",
+    "extremeTitle": "Very strong discomfort",
+    "extremeText": "Critical conditions, especially for older, fragile people and outdoor activities."
+  },
+  "levels": {
+    "none": "Comfort",
+    "low": "Mild discomfort",
+    "medium": "Moderate discomfort",
+    "high": "Strong discomfort",
+    "extreme": "Very strong discomfort",
+    "index": "Thom index"
+  },
+  "placeTypes": {
+    "municipality": "municipality",
+    "selected": "selected municipality",
+    "city": "municipality",
+    "town": "municipality",
+    "village": "municipality",
+    "default": "municipality"
+  },
+  "places": {
+    "selectedDefault": "Selected municipality",
+    "currentPosition": "Current location",
+    "lastMunicipality": "Last municipality"
+  },
+  "weatherCodes": {
+    "0": "clear sky",
+    "1": "mainly clear",
+    "2": "partly cloudy",
+    "3": "overcast",
+    "45": "fog",
+    "48": "depositing rime fog",
+    "51": "light drizzle",
+    "53": "moderate drizzle",
+    "55": "dense drizzle",
+    "61": "light rain",
+    "63": "moderate rain",
+    "65": "heavy rain",
+    "71": "light snow",
+    "73": "moderate snow",
+    "75": "heavy snow",
+    "80": "light showers",
+    "81": "moderate showers",
+    "82": "violent showers",
+    "95": "thunderstorm",
+    "96": "thunderstorm with hail",
+    "99": "thunderstorm with heavy hail",
+    "unknown": "weather code {code}"
+  },
+  "errors": {
+    "invalidServerResponse": "Invalid server response ({status}).",
+    "server": "Server error ({status})."
+  },
+  "units": {
+    "relativeHumidityShort": "RH"
+  }
+}
