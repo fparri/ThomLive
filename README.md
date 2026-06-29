@@ -199,9 +199,3 @@ To add a new language:
 - Open-Meteo is called server-side through PHP.
 - Dense areas are limited by `MAX_WEATHER_PLACES` to protect response times.
 - The PWA works offline for the app shell and can reopen the last saved ranking from the browser. Live weather data, map tiles, and CDN libraries still require a connection.
-
-## Repository Description Suggestion
-
-```txt
-A premium PWA that ranks nearby municipalities by heat discomfort using the Thom Index, live weather data, offline caching, maps, and multilingual UI.
-```
