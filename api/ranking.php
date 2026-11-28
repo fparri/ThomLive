@@ -1,259 +1,14 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/_bootstrap.php';
+require_once __DIR__ . '/lib/geographic-cache.php';
+enforce_request_method('GET');
+rate_limit_or_error('ranking', 30, 600);
+
 cache_maybe_prune();
 
-function load_places_from_overpass(float $centerLat, float $centerLon, float $radiusKm): array
-{
-    // Solo comuni/municipalità: in Italia i comuni sono normalmente boundary=administrative + admin_level=8.
-    // Usare le boundary amministrative evita frazioni, quartieri, località minori e place node generici.
-    $radiusMeters = (int) round($radiusKm * 1000);
-    $lat = number_format($centerLat, 6, '.', '');
-    $lon = number_format($centerLon, 6, '.', '');
-
-    $query = <<<OVERPASS
-[out:json][timeout:35];
-is_in({$lat},{$lon})->.centerAreas;
-(
-  relation(around:{$radiusMeters},{$lat},{$lon})["boundary"="administrative"]["admin_level"="8"]["name"];
-  way(around:{$radiusMeters},{$lat},{$lon})["boundary"="administrative"]["admin_level"="8"]["name"];
-  relation(pivot.centerAreas)["boundary"="administrative"]["admin_level"="8"]["name"];
-  way(pivot.centerAreas)["boundary"="administrative"]["admin_level"="8"]["name"];
-);
-out center tags;
-OVERPASS;
-
-    $response = http_post_form_json(OVERPASS_ENDPOINT, ['data' => $query], 40);
-    $elements = $response['elements'] ?? [];
-    if (!is_array($elements)) {
-        return [];
-    }
-
-    $places = [];
-    $seen = [];
-
-    foreach ($elements as $element) {
-        $tags = is_array($element['tags'] ?? null) ? $element['tags'] : [];
-        $name = trim((string) ($tags['name'] ?? ''));
-        if ($name === '') {
-            continue;
-        }
-
-        $lat2 = $element['lat'] ?? ($element['center']['lat'] ?? null);
-        $lon2 = $element['lon'] ?? ($element['center']['lon'] ?? null);
-        if (!is_numeric($lat2) || !is_numeric($lon2)) {
-            continue;
-        }
-
-        $lat2 = (float) $lat2;
-        $lon2 = (float) $lon2;
-        $distanceKm = haversine_km($centerLat, $centerLon, $lat2, $lon2);
-
-        // Teniamo solo i comuni il cui centroide OSM ricade nel raggio richiesto.
-        if ($distanceKm > $radiusKm) {
-            continue;
-        }
-
-        $istatCode = (string) ($tags['ref:ISTAT'] ?? $tags['ref:istat'] ?? '');
-        $key = $istatCode !== ''
-            ? 'istat:' . $istatCode
-            : normalize_text_key($name) . ':' . round($lat2, 2) . ':' . round($lon2, 2);
-
-        $candidate = [
-            'id' => ($element['type'] ?? 'osm') . ':' . ($element['id'] ?? md5($name . $lat2 . $lon2)),
-            'name' => $name,
-            'lat' => round_coord($lat2),
-            'lon' => round_coord($lon2),
-            'placeType' => 'municipality',
-            'population' => isset($tags['population']) && is_numeric($tags['population']) ? (int) $tags['population'] : null,
-            'distanceKm' => round($distanceKm, 1),
-            'adminLevel' => isset($tags['admin_level']) ? (string) $tags['admin_level'] : '8',
-            'istatCode' => $istatCode !== '' ? $istatCode : null,
-            '_distanceRaw' => $distanceKm,
-        ];
-
-        if (!isset($seen[$key])) {
-            $seen[$key] = count($places);
-            $places[] = $candidate;
-            continue;
-        }
-
-        $existingIndex = $seen[$key];
-        $existing = $places[$existingIndex];
-
-        // Preferiamo le relation rispetto alle way e, a parità, il centroide più vicino.
-        $candidateTypePriority = (($element['type'] ?? '') === 'relation') ? 0 : 1;
-        $existingTypePriority = substr((string) ($existing['id'] ?? ''), 0, 9) === 'relation:' ? 0 : 1;
-
-        if ($candidateTypePriority < $existingTypePriority || ($candidateTypePriority === $existingTypePriority && $candidate['_distanceRaw'] < $existing['_distanceRaw'])) {
-            $places[$existingIndex] = $candidate;
-        }
-    }
-
-    usort($places, function ($a, $b) {
-        return $a['_distanceRaw'] <=> $b['_distanceRaw'];
-    });
-
-    foreach ($places as &$place) {
-        unset($place['_distanceRaw']);
-    }
-
-    return $places;
-}
-
-
-function ensure_center_place(array $places, string $centerLabel, float $centerLat, float $centerLon): array
-{
-    // Versione solo comuni: non aggiungiamo località artificiali, frazioni o punti generici.
-    // Il comune che contiene il centro ricerca viene recuperato direttamente dalla query Overpass con is_in().
-    return $places;
-}
-
-
-function weather_cache_key(float $lat, float $lon): string
-{
-    return 'openmeteo-weather:' . round($lat, 3) . ':' . round($lon, 3);
-}
-
-function openmeteo_weather_code_label(?int $code): ?string
-{
-    if ($code === null) {
-        return null;
-    }
-
-    $labels = [
-        0 => 'sereno',
-        1 => 'prevalentemente sereno',
-        2 => 'parzialmente nuvoloso',
-        3 => 'coperto',
-        45 => 'nebbia',
-        48 => 'nebbia con brina',
-        51 => 'pioviggine leggera',
-        53 => 'pioviggine moderata',
-        55 => 'pioviggine intensa',
-        61 => 'pioggia leggera',
-        63 => 'pioggia moderata',
-        65 => 'pioggia intensa',
-        71 => 'neve leggera',
-        73 => 'neve moderata',
-        75 => 'neve intensa',
-        80 => 'rovesci leggeri',
-        81 => 'rovesci moderati',
-        82 => 'rovesci violenti',
-        95 => 'temporale',
-        96 => 'temporale con grandine',
-        99 => 'temporale con grandine forte',
-    ];
-
-    return $labels[$code] ?? ('codice meteo ' . $code);
-}
-
-function normalize_openmeteo_current_payload(array $decoded): ?array
-{
-    $current = is_array($decoded['current'] ?? null) ? $decoded['current'] : [];
-    if (!isset($current['temperature_2m'], $current['relative_humidity_2m'])) {
-        return null;
-    }
-
-    $weatherCode = isset($current['weather_code']) && is_numeric($current['weather_code']) ? (int) $current['weather_code'] : null;
-    $timeString = isset($current['time']) ? (string) $current['time'] : null;
-
-    return [
-        'tempC' => round((float) $current['temperature_2m'], 1),
-        'humidity' => (int) round((float) $current['relative_humidity_2m']),
-        'apparentTempC' => isset($current['apparent_temperature']) ? round((float) $current['apparent_temperature'], 1) : null,
-        'pressure' => null,
-        'windSpeed' => isset($current['wind_speed_10m']) ? round((float) $current['wind_speed_10m'], 1) : null,
-        'description' => openmeteo_weather_code_label($weatherCode),
-        'icon' => null,
-        'weatherCode' => $weatherCode,
-        'dt' => $timeString ? strtotime($timeString) : time(),
-        'time' => $timeString,
-        'fetchedAt' => time(),
-    ];
-}
-
-function openmeteo_current_batch_url(array $places): string
-{
-    $latitudes = [];
-    $longitudes = [];
-
-    foreach ($places as $place) {
-        $latitudes[] = number_format((float) $place['lat'], 5, '.', '');
-        $longitudes[] = number_format((float) $place['lon'], 5, '.', '');
-    }
-
-    return OPENMETEO_FORECAST_ENDPOINT . '?' . http_build_query([
-        'latitude' => implode(',', $latitudes),
-        'longitude' => implode(',', $longitudes),
-        'current' => 'temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m',
-        'timezone' => 'auto',
-        'forecast_days' => 1,
-    ]);
-}
-
-function fetch_weather_many(array $places): array
-{
-    $weatherByPlaceId = [];
-    $pending = [];
-    $errors = [];
-    $cacheHits = 0;
-
-    foreach ($places as $place) {
-        $key = weather_cache_key((float) $place['lat'], (float) $place['lon']);
-        $cached = cache_get($key, WEATHER_CACHE_TTL);
-        if ($cached !== null) {
-            $weatherByPlaceId[$place['id']] = $cached + ['cache' => 'hit'];
-            $cacheHits++;
-            continue;
-        }
-
-        $pending[] = $place;
-    }
-
-    foreach (array_chunk($pending, OPENMETEO_BATCH_SIZE) as $batch) {
-        $url = openmeteo_current_batch_url($batch);
-
-        try {
-            $decoded = http_get_json($url, 20);
-        } catch (Throwable $e) {
-            foreach ($batch as $place) {
-                $errors[] = [
-                    'place' => $place['name'],
-                    'status' => 0,
-                    'message' => 'Open-Meteo: ' . $e->getMessage(),
-                ];
-            }
-            continue;
-        }
-
-        // Con coordinate multiple Open-Meteo restituisce una lista di strutture; con una sola, una singola struttura.
-        $rows = is_list_array_compat($decoded) ? $decoded : [$decoded];
-
-        foreach ($batch as $index => $place) {
-            $row = is_array($rows[$index] ?? null) ? $rows[$index] : [];
-            $weather = normalize_openmeteo_current_payload($row);
-            if ($weather === null) {
-                $errors[] = [
-                    'place' => $place['name'],
-                    'status' => 200,
-                    'message' => 'Dati Open-Meteo incompleti',
-                ];
-                continue;
-            }
-
-            cache_set(weather_cache_key((float) $place['lat'], (float) $place['lon']), $weather);
-            $weatherByPlaceId[$place['id']] = $weather + ['cache' => 'miss'];
-        }
-    }
-
-    return [
-        'weatherByPlaceId' => $weatherByPlaceId,
-        'errors' => $errors,
-        'cacheHits' => $cacheHits,
-        'requestedLive' => count($pending),
-    ];
-}
+require_once __DIR__ . '/lib/municipalities.php';
+require_once __DIR__ . '/lib/ranking-weather.php';
 
 $centerLat = request_float('lat');
 $centerLon = request_float('lon');
@@ -261,40 +16,33 @@ $radiusKm = request_float('radiusKm', (float) DEFAULT_RADIUS_KM);
 $radiusKm = clamp_float($radiusKm, 5.0, 70.0);
 $maxPlaces = request_int('maxPlaces', MAX_WEATHER_PLACES);
 $maxPlaces = max(10, min(MAX_WEATHER_PLACES, $maxPlaces));
-$centerLabel = trim((string) ($_GET['label'] ?? 'Località selezionata'));
-$centerName = trim((string) ($_GET['name'] ?? ''));
+$centerLabel = request_text('label', 'Località selezionata', 120, 0);
+$centerName = request_text('name', '', 80, 0);
+$source = request_text('source', '', 32, 0);
 if ($centerName === '') {
     $centerName = trim(strtok($centerLabel, ',') ?: $centerLabel);
 }
 
-if ($centerLat < -90 || $centerLat > 90 || $centerLon < -180 || $centerLon > 180) {
+if (!is_valid_public_coordinate($centerLat, $centerLon)) {
     api_error('Coordinate non valide.', 422);
 }
 
 $placesCacheKey = implode(':', [
-    'municipalities-v1',
+    'municipalities-v2-representative-centres',
     round($centerLat, 3),
     round($centerLon, 3),
     round($radiusKm, 1),
     'admin-level-8',
 ]);
 
-$placesCache = 'miss';
-$places = cache_get($placesCacheKey, PLACES_CACHE_TTL);
-
-if ($places === null) {
-    try {
-        $places = load_places_from_overpass($centerLat, $centerLon, $radiusKm);
-        cache_set($placesCacheKey, $places);
-    } catch (Throwable $e) {
-        api_error('Elenco comuni non disponibile da Overpass: ' . $e->getMessage(), 502);
-    }
-} else {
-    $placesCache = 'hit';
+try {
+    [$places, $placesCache] = geographic_radius_load('municipalities', $centerLat, $centerLon, $radiusKm, static fn() => load_places_from_overpass($centerLat, $centerLon, $radiusKm));
+} catch (Throwable $e) {
+    $places = cache_get_stale($placesCacheKey, PLACES_PRUNE_MAX_AGE);
+    if ($places === null) api_error('Classifica geografica temporaneamente non disponibile.', 503, ['code'=>'geography_unavailable']);
+    $places = geographic_radius_filter($places, $centerLat, $centerLon, $radiusKm);
+    $placesCache = 'stale';
 }
-
-// Niente fallback artificiali: la query Overpass include già il comune contenente il centro ricerca con is_in().
-$places = ensure_center_place($places, $centerLabel, $centerLat, $centerLon);
 
 $totalPlacesFound = count($places);
 $places = array_slice($places, 0, $maxPlaces);
@@ -315,6 +63,7 @@ if (count($places) === 0) {
             'placesCache' => $placesCache,
             'totalPlacesFound' => $totalPlacesFound,
             'placesUsed' => 0,
+            'dataFreshness' => $placesCache === 'stale' ? 'stale' : 'fresh',
         ],
     ]);
 }
@@ -329,8 +78,21 @@ foreach ($places as $place) {
     }
 
     $weather = $weatherByPlaceId[$place['id']];
-    $thom = thom_index((float) $weather['tempC'], (float) $weather['humidity']);
-    $level = thom_level($thom);
+    $thom = isset($weather['thom']) ? (float) $weather['thom'] : thom_index((float) $weather['tempC'], (float) $weather['humidity']);
+    $level = is_array($weather['level'] ?? null) ? $weather['level'] : thom_level($thom);
+    $comfortBreakdown = is_array($weather['comfortBreakdown'] ?? null)
+        ? $weather['comfortBreakdown']
+        : app_comfort_breakdown($thom, $weather['apparentTempC'] ?? null, $weather['windSpeed'] ?? null, $weather['cloudCover'] ?? null, null);
+    $best24h = is_array($weather['best24h'] ?? null) ? $weather['best24h'] : null;
+    if ($best24h !== null && !is_array($best24h['breakdown'] ?? null)
+        && isset($best24h['avgComfortScore'], $best24h['goodHours'], $best24h['hours'], $best24h['worstComfortScore'])) {
+        $best24h['breakdown'] = comfort_24h_breakdown(
+            (float) $best24h['avgComfortScore'],
+            (int) $best24h['goodHours'],
+            (int) $best24h['hours'],
+            (float) $best24h['worstComfortScore']
+        );
+    }
 
     $ranking[] = [
         'id' => $place['id'],
@@ -340,10 +102,13 @@ foreach ($places as $place) {
         'placeType' => $place['placeType'],
         'population' => $place['population'],
         'distanceKm' => $place['distanceKm'],
+        'coordinateSource' => $place['coordinateSource'] ?? 'boundary_center',
         'tempC' => $weather['tempC'],
         'humidity' => $weather['humidity'],
         'pressure' => $weather['pressure'],
         'windSpeed' => $weather['windSpeed'],
+        'cloudCover' => $weather['cloudCover'] ?? null,
+        'precipitation' => $weather['precipitation'] ?? null,
         'weatherDescription' => $weather['description'],
         'weatherIcon' => $weather['icon'],
         'weatherCode' => $weather['weatherCode'] ?? null,
@@ -353,16 +118,28 @@ foreach ($places as $place) {
         'weatherCache' => $weather['cache'] ?? 'unknown',
         'thom' => round($thom, 1),
         'level' => $level,
+        'comfortScore' => (int) ($comfortBreakdown['score'] ?? ($weather['comfortScore'] ?? 0)),
+        'comfortLabel' => $weather['comfortLabel'] ?? null,
+        'comfortBreakdown' => $comfortBreakdown,
+        'hourly' => array_slice(is_array($weather['hourly'] ?? null) ? $weather['hourly'] : [], 0, 1),
+        'bestWindow' => $weather['bestWindow'] ?? null,
+        'goodWindows' => is_array($weather['goodWindows'] ?? null) ? $weather['goodWindows'] : [],
+        'goodHours' => isset($weather['goodHours']) ? (int) $weather['goodHours'] : 0,
+        'goodThreshold' => isset($weather['goodThreshold']) ? (float) $weather['goodThreshold'] : (defined('THOM_OUTDOOR_GOOD_THRESHOLD') ? (float) THOM_OUTDOOR_GOOD_THRESHOLD : 23.9),
+        'best24h' => $best24h,
+        'best24hScore' => isset($best24h['score']) ? (int) $best24h['score'] : null,
+        'best24hBreakdown' => is_array($best24h['breakdown'] ?? null) ? $best24h['breakdown'] : null,
+        'worstWindow' => $weather['worstWindow'] ?? null,
+        'alerts' => array_slice(is_array($weather['alerts'] ?? null) ? $weather['alerts'] : [], 0, 3),
     ];
 }
 
-usort($ranking, function ($a, $b) {
-    $thomDiff = $b['thom'] <=> $a['thom'];
-    if ($thomDiff !== 0) {
-        return $thomDiff;
+if (count($ranking) > 0) {
+    foreach ($ranking as &$place) {
+        $place['heatResilienceScore'] = (int) ($place['comfortScore'] ?? 0);
     }
-    return $a['distanceKm'] <=> $b['distanceKm'];
-});
+    unset($place);
+}
 
 if (count($ranking) === 0) {
     $firstError = $weatherResult['errors'][0]['message'] ?? 'Nessun dato meteo valido.';
@@ -370,6 +147,36 @@ if (count($ranking) === 0) {
         'weatherErrors' => array_slice($weatherResult['errors'], 0, 5),
     ]);
 }
+
+$heatRiskRanking = $ranking;
+usort($heatRiskRanking, static function ($a, $b) {
+    $thomDiff = ((float) ($b['thom'] ?? 0)) <=> ((float) ($a['thom'] ?? 0));
+    if ($thomDiff !== 0) return $thomDiff;
+    return ((float) ($a['distanceKm'] ?? 999)) <=> ((float) ($b['distanceKm'] ?? 999));
+});
+
+$comfortRanking = $ranking;
+usort($comfortRanking, static function ($a, $b) {
+    $scoreDiff = ((int) ($b['comfortScore'] ?? 0)) <=> ((int) ($a['comfortScore'] ?? 0));
+    if ($scoreDiff !== 0) return $scoreDiff;
+
+    $thomDiff = ((float) ($a['thom'] ?? 99)) <=> ((float) ($b['thom'] ?? 99));
+    if ($thomDiff !== 0) return $thomDiff;
+
+    return ((float) ($a['distanceKm'] ?? 999)) <=> ((float) ($b['distanceKm'] ?? 999));
+});
+
+// La risposta principale è ordinata per utilità durante un'ondata di calore:
+// prima i luoghi dove il caldo pesa meno, non i picchi peggiori dell'area.
+$ranking = $comfortRanking;
+stats_record_location('ranking', $centerLabel, $centerLat, $centerLon, [
+    'name' => $centerName,
+    'radiusKm' => $radiusKm,
+    'source' => $source,
+    'placesUsed' => count($places),
+    'rankingCount' => count($ranking),
+]);
+stats_record_geocode_query($centerLabel, 0, count($ranking), true);
 
 json_response([
     'ok' => true,
@@ -381,6 +188,8 @@ json_response([
     ],
     'radiusKm' => $radiusKm,
     'ranking' => $ranking,
+    'comfortRanking' => array_slice($comfortRanking, 0, 12),
+    'heatRiskRanking' => array_slice($heatRiskRanking, 0, 12),
     'meta' => [
         'generatedAt' => gmdate('c'),
         'placesCache' => $placesCache,
@@ -390,13 +199,25 @@ json_response([
         'totalPlacesFound' => $totalPlacesFound,
         'placesUsed' => count($places),
         'rankingCount' => count($ranking),
+        'sort' => 'heat_resilience_desc',
         'truncated' => $totalPlacesFound > count($places),
+        'truncationMessage' => $totalPlacesFound > count($places) ? 'Classifica anticaldo calcolata sui primi ' . count($places) . ' comuni più vicini su ' . $totalPlacesFound . ' trovati nel raggio.' : null,
         'weatherRequestedLive' => $weatherResult['requestedLive'],
         'weatherCacheHits' => $weatherResult['cacheHits'],
+        'weatherCacheStale' => $weatherResult['cacheStale'] ?? 0,
+        'dataFreshness' => ($placesCache === 'stale' || (($weatherResult['cacheStale'] ?? 0) > 0)) ? 'stale' : 'fresh',
         'weatherErrors' => array_slice($weatherResult['errors'], 0, 10),
+        'weatherBatchCount' => $weatherResult['batchCount'] ?? 0,
+        'weatherParallelism' => $weatherResult['parallelism'] ?? 1,
+        'representativeCoordinates' => true,
+        'scoreExplanation' => [
+            'available' => true,
+            'currentFormulaVersion' => 'thomlive-current-v1',
+            'best24hFormulaVersion' => 'thomlive-24h-v1',
+        ],
         'sources' => [
-            'places' => 'Comuni OpenStreetMap via Overpass API, boundary=administrative admin_level=8',
-            'weather' => 'Open-Meteo Forecast API current conditions',
+            'places' => 'Comuni OpenStreetMap via Overpass API; punto meteo admin_centre quando disponibile, centro boundary come fallback',
+            'weather' => 'Open-Meteo Forecast API current and hourly forecast',
         ],
     ],
 ]);

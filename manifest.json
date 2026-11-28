@@ -1,13 +1,13 @@
 {
   "name": "ThomLive",
   "short_name": "ThomLive",
-  "description": "Classifica live dell'indice Thom dei comuni entro 70 km, con legenda del disagio da caldo.",
+  "description": "Trova comuni, zone fresche e momenti più vivibili quando fa caldo.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#e0f2fe",
-  "theme_color": "#075985",
+  "orientation": "any",
+  "background_color": "#eef2f5",
+  "theme_color": "#0a2938",
   "lang": "it",
   "icons": [
     {
@@ -22,5 +22,47 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "shortcuts": [
+    {
+      "name": "Cerca località",
+      "short_name": "Cerca",
+      "description": "Apri ThomLive e cerca una località.",
+      "url": "./",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Usa posizione attuale",
+      "short_name": "Posizione",
+      "description": "Apri ThomLive per valutare la zona in cui ti trovi.",
+      "url": "./?shortcut=geo",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Ultima ricerca",
+      "short_name": "Ultima",
+      "description": "Riapri l’ultima classifica salvata sul dispositivo.",
+      "url": "./?shortcut=last",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "id": "./"
 }

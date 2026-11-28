@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#075985">
+  <title>ThomLive Admin · Statistiche cache</title>
+  <link rel="stylesheet" href="styles.css?v=80">
+</head>
+<body>
+  <main class="admin-shell">
+    <section class="admin-card">
+      <p class="eyebrow">Area nascosta</p>
+      <h1>Statistiche ThomLive</h1>
+      <p class="admin-muted">Pagina non linkata nell'app pubblica. Il token admin è inseribile solo qui, su richiesta, e non viene mai accettato da URL o link. Dopo il login il server usa una sessione HttpOnly/SameSite e le richieste successive non reinviano il token.</p>
+      <form class="admin-form" id="adminForm">
+        <input id="tokenInput" type="password" autocomplete="current-password" placeholder="Token admin">
+        <button class="primary-btn" type="submit">Accedi e carica</button>
+        <button class="ghost-btn" id="logoutBtn" type="button">Logout</button>
+      </form>
+      <p id="status" class="admin-muted">In attesa del token.</p>
+    </section>
+
+    <section class="admin-card" id="summaryCard" hidden>
+      <p class="eyebrow">Cache</p>
+      <h2>Riepilogo file</h2>
+      <div class="admin-grid" id="summaryGrid"></div>
+    </section>
+
+    <section class="admin-card" id="providersCard" hidden>
+      <p class="eyebrow">Resilienza</p><h2>Stato dei servizi</h2>
+      <p class="admin-muted">Dati osservati dalle richieste reali; nessun test automatico aggiuntivo all'apertura.</p>
+      <div class="admin-table-wrap"><table class="admin-table" id="providersTable"></table></div>
+      <p class="admin-muted" id="providerCacheStats"></p>
+    </section>
+    <section class="admin-card" id="locationsCard" hidden>
+      <p class="eyebrow">Richieste aggregate</p>
+      <h2>Località consultate</h2>
+      <p class="admin-muted">Include solo richieste ranking valide. Le coordinate sono arrotondate o omesse per le posizioni correnti.</p>
+      <div class="admin-table-wrap"><table class="admin-table" id="locationsTable"></table></div>
+    </section>
+
+    <section class="admin-card" id="searchesCard" hidden>
+      <p class="eyebrow">Ricerche confermate</p>
+      <h2>Query di ricerca</h2>
+      <p class="admin-muted">Conteggia solo le ricerche che aprono una classifica valida. Le battute dell’autocomplete non vengono più registrate.</p>
+      <div class="admin-table-wrap"><table class="admin-table" id="searchesTable"></table></div>
+    </section>
+
+    <section class="admin-card" id="maintenanceCard" hidden>
+      <p class="eyebrow">Manutenzione</p>
+      <h2>Pulizia dati</h2>
+      <p class="admin-muted">Azioni protette da sessione admin: usa prima il pruning automatico, poi le pulizie mirate solo se servono.</p>
+      <div class="admin-actions">
+        <button class="ghost-btn" type="button" data-maintenance="pruneExpired">Pulisci cache scaduta</button>
+        <button class="ghost-btn danger-btn" type="button" data-maintenance="purgeAllCache" data-confirm="true">Svuota tutta la cache</button>
+        <button class="ghost-btn" type="button" data-maintenance="purgeExpiredWeather">Pulisci meteo scaduto</button>
+        <button class="ghost-btn" type="button" data-maintenance="purgeNullIsland">Rimuovi 0,0</button>
+        <button class="ghost-btn" type="button" data-maintenance="resetGeocodeStats">Reset ricerche</button>
+        <button class="ghost-btn" type="button" data-maintenance="purgeOldStats">Pulisci vecchie statistiche</button>
+      </div>
+      <pre class="admin-output" id="maintenanceOutput"></pre>
+    </section>
+
+    <section class="admin-card" id="geocodeCard" hidden>
+      <p class="eyebrow">Analisi cache</p>
+      <h2>Query geocode trovate in cache</h2>
+      <div class="admin-table-wrap"><table class="admin-table" id="geocodeTable"></table></div>
+    </section>
+  </main>
+
+  <script src="admin.js?v=80" defer></script>
+</body>
+</html>
