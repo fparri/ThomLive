@@ -152,4 +152,4 @@ Forecasts are model-based estimates, not guaranteed on-site measurements. Munici
 
 ---
 
-[Open ThomLive](https://www.fabioparri.it/apps/thomlive/) · [Source code and issue tracker on GitHub](https://github.com/fparri/ThomLive)
+[Source code and issue tracker on GitHub](https://github.com/fparri/ThomLive)
