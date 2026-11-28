@@ -2,8 +2,6 @@
 
 **Find more comfortable places when the heat becomes intense.**
 
-[Open ThomLive](https://www.fabioparri.it/apps/thomlive/)
-
 ThomLive is a web app that helps you discover nearby towns and smaller settlements where hot weather may be more bearable. It compares temperature, humidity, wind, cloud cover and precipitation to identify more favourable weather conditions, both now and over the next 24 hours.
 
 There is no need to download an app from an app store. ThomLive runs directly in your smartphone, tablet or desktop browser and can be installed on your device as a Progressive Web App (PWA).
