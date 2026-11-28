@@ -1,157 +1,157 @@
 # ThomLive
 
-**Trova posti più vivibili quando fa caldo.**
+**Find more comfortable places when the heat becomes intense.**
 
-[Apri ThomLive](https://www.fabioparri.it/apps/thomlive/)
+[Open ThomLive](https://www.fabioparri.it/apps/thomlive/)
 
-ThomLive è una web app che aiuta a trovare comuni e località vicine dove il caldo risulta più sopportabile. Confronta temperatura, umidità, vento, nuvolosità e precipitazioni per individuare condizioni meteorologiche più favorevoli, sia nel momento della ricerca sia nelle successive 24 ore.
+ThomLive is a web app that helps you discover nearby towns and smaller settlements where hot weather may be more bearable. It compares temperature, humidity, wind, cloud cover and precipitation to identify more favourable weather conditions, both now and over the next 24 hours.
 
-Non è necessario scaricare un'app da uno store: ThomLive funziona direttamente nel browser di smartphone, tablet e computer e può essere installata sul dispositivo come Progressive Web App (PWA).
+There is no need to download an app from an app store. ThomLive runs directly in your smartphone, tablet or desktop browser and can be installed on your device as a Progressive Web App (PWA).
 
-## Come si usa
+## Getting started
 
-1. Cerca una località oppure seleziona **Usa posizione attuale**, autorizzando la geolocalizzazione del browser.
-2. Scegli un raggio di ricerca di **20, 40 o 70 km**.
-3. Consulta le condizioni meteorologiche della base di partenza e la classifica dei comuni vicini.
-4. Seleziona un comune o una frazione per approfondire le previsioni, visualizzarlo sulla mappa o aprire le indicazioni di navigazione.
+1. Search for a location or select **Use current location**, granting your browser permission to access your location.
+2. Choose a search radius of **20, 40 or 70 km**.
+3. Explore the weather conditions at your starting location and the ranking of nearby municipalities.
+4. Select a municipality or smaller settlement to explore its forecast, locate it on the map or get directions.
 
-Puoi aggiornare i risultati con **Aggiorna live** e condividere la ricerca con il pulsante **Condividi**.
+You can refresh the live results or use the share button to share your search.
 
-## Le funzionalità principali
+## Main features
 
-### Meteo della località di partenza
+### Weather at your starting location
 
-Il riepilogo mostra le condizioni della località selezionata, indipendentemente dalla classifica dei comuni. Con **Dettagli meteo della partenza** puoi consultare le previsioni orarie e verificare come potrebbe evolvere il disagio termico.
+The weather overview displays conditions at your selected location independently of the municipality ranking. Open the starting location's weather details to explore hourly forecasts and see how thermal discomfort may change.
 
-### Classifica anticaldo
+### Heat relief ranking
 
-I comuni vengono confrontati mediante l'Indice ThomLive. Sono disponibili tre filtri:
+Municipalities are compared using the ThomLive Index. Three ranking modes are available:
 
-| Filtro | Cosa mostra |
+| Mode | What it shows |
 | --- | --- |
-| **Tutti** | I comuni analizzati, ordinati secondo le condizioni attuali. |
-| **Buoni ora** | Le località che soddisfano il criterio di condizioni favorevoli nel momento della ricerca. |
-| **Migliori 24h** | Le località che offrono condizioni di comfort più stabili nelle prossime 24 ore. |
+| **All** | The municipalities analysed, ranked according to current conditions. |
+| **Good now** | Locations that meet the app's criteria for favourable current conditions. |
+| **Best 24h** | Locations offering more consistently comfortable conditions over the next 24 hours. |
 
-La scheda di ogni comune riporta le informazioni meteorologiche disponibili, il punteggio, la distanza in linea d'aria dalla partenza e le finestre orarie favorevoli.
+Each municipality card displays the available weather information, its score, the straight-line distance from your starting location and favourable time windows.
 
-### Mappa interattiva
+### Interactive map
 
-La mappa permette di individuare visivamente le zone più favorevoli e quelle più interessate dal disagio termico. I controlli **Ripari**, **Caldo** e **Tutti** consentono di cambiare la visualizzazione. Il pulsante **Mappa** di una scheda porta l'attenzione sulla località corrispondente; **Vai** apre le indicazioni per raggiungerla.
+The map helps you identify areas with more favourable conditions and areas experiencing greater thermal discomfort. Use the map filters to switch between relief areas, heat and all results. The map button on a location card focuses the map on that location, while the directions button helps you find your way there.
 
-### Previsioni delle prossime 24 ore
+### 24-hour forecasts
 
-Apri **Orari** nella scheda di un comune oppure **Andamento 24h** nella scheda di una frazione per vedere l'evoluzione prevista dell'indice Thom. Ogni pallino colorato rappresenta un'ora: selezionalo per leggere il relativo dettaglio.
+Open the hourly forecast for a municipality or the 24-hour outlook for a smaller settlement to see how the Thom Index is expected to change. Each coloured dot represents one hour. Select a dot to read the corresponding details.
 
-Le ore favorevoli utilizzate dall'app sono individuate attraverso una soglia Thom inferiore a 23,9. Non sono una garanzia di condizioni adatte a ogni attività all'aperto: valuta anche pioggia, vento e condizioni personali.
+The app identifies favourable hours using a Thom Index below 23.9. This does not guarantee suitable conditions for every outdoor activity: consider rain, wind and your individual circumstances as well.
 
-### Frazioni e località minori
+### Villages, hamlets and smaller settlements
 
-Il centro di un comune non rappresenta necessariamente le condizioni di tutto il suo territorio. Una frazione collinare o montana, ad esempio, può presentare un microclima differente.
+The centre of a municipality does not necessarily represent the weather conditions across its entire territory. A hillside or mountain village, for example, may have a different local climate.
 
-Con **Frazioni** puoi scoprire località mappate all'interno del comune selezionato, con condizioni uguali o migliori secondo il filtro attivo.
+Open the settlements section of a municipality to discover mapped locations with comparable or better conditions according to the selected ranking mode.
 
-ThomLive effettua inoltre una ricerca automatica di frazioni con un Indice ThomLive di almeno **10 punti superiore al miglior comune** della ricerca. Se ne trova, mostra fino a tre risultati, evitando località quasi coincidenti dello stesso comune. Se nessuna raggiunge la soglia, la sezione non appare.
+ThomLive also automatically looks for smaller settlements with a ThomLive Index at least **10 points higher than the best-ranked municipality**. When suitable locations are found, the app displays up to three results, avoiding nearly identical locations within the same municipality. If none meets the threshold, the section remains hidden.
 
-Un punteggio superiore non significa necessariamente una temperatura più bassa: può dipendere anche da vento, umidità, nuvolosità o rischio di pioggia.
+A higher score does not necessarily mean a lower temperature: wind, humidity, cloud cover and the likelihood of rain may also influence the result.
 
-### Webcam
+### Webcams
 
-Quando il servizio e le immagini sono disponibili, nei dettagli dei comuni possono comparire webcam della zona, utili per osservare le condizioni visibili del luogo. Le webcam non sostituiscono le previsioni meteorologiche.
+When the service and images are available, municipality details may include nearby webcams, allowing you to see visible local conditions. Webcam images are not a substitute for weather forecasts.
 
-## Come leggere i due indici
+## Understanding the two indices
 
-### Indice Thom: quanto pesa il caldo
+### The Thom Index: how uncomfortable is the heat?
 
-L'indice di disagio termico di Thom combina temperatura dell'aria e umidità relativa. A parità di temperatura, l'umidità può aumentare il disagio percepito.
+The Thom thermal discomfort index combines air temperature and relative humidity. At the same temperature, higher humidity can increase thermal discomfort.
 
-La legenda dell'app distingue cinque fasce:
+The app's legend distinguishes five levels:
 
-| Indice Thom | Livello |
+| Thom Index | Level |
 | --- | --- |
-| Inferiore a 21 | Benessere |
-| Da 21 a 23,9 | Disagio lieve |
-| Da 24 a 26,9 | Disagio moderato |
-| Da 27 a 28,9 | Disagio forte |
-| Da 29 in su | Disagio molto forte |
+| Below 21 | Comfort |
+| 21 to 23.9 | Mild discomfort |
+| 24 to 26.9 | Moderate discomfort |
+| 27 to 28.9 | High discomfort |
+| 29 and above | Very high discomfort |
 
-Le fasce sono orientative e riportate secondo la legenda dell'app. In generale, valori più bassi indicano minore disagio termico legato al caldo.
+These categories are indicative and reflect the app's legend. In general, lower values indicate less heat-related thermal discomfort.
 
-### Indice ThomLive: dove le condizioni sono migliori
+### The ThomLive Index: where are conditions more favourable?
 
-L'Indice ThomLive è un punteggio comparativo proprietario da **0 a 100**. Tiene conto dell'indice Thom, della temperatura percepita, del vento, della nuvolosità e della probabilità di precipitazioni, quando disponibile.
+The ThomLive Index is a proprietary comparative score ranging from **0 to 100**. It takes into account the Thom Index, apparent temperature, wind, cloud cover and precipitation probability, when available.
 
-Più alto è il punteggio, più favorevoli sono le condizioni secondo i criteri dell'app. Non è una temperatura, una percentuale di sicurezza o una misura sanitaria.
+A higher score indicates more favourable conditions according to the app's criteria. It is not a temperature, a safety percentage or a medical assessment.
 
-Selezionando **Perché questo punteggio?** puoi consultare i fattori, i bonus e le penalità che hanno determinato il risultato.
+Select **Why this score?** to explore the factors, bonuses and penalties behind the result.
 
-Il punteggio **Migliori 24h** considera invece il comfort medio delle ore successive, il numero di ore favorevoli e le condizioni dell'ora peggiore. Va confrontato con altri punteggi riferiti allo stesso periodo, non direttamente con quello corrente.
+The **Best 24h** score takes into account average comfort over the forecast period, the number of favourable hours and the conditions during the least comfortable hour. It should be compared with other scores covering the same period, rather than directly with current-condition scores.
 
-## Quando torna il sollievo?
+## When might relief return?
 
-Se, aprendo il dettaglio di una località, le previsioni disponibili per le prossime 24 ore non mostrano alcun valore Thom inferiore a 21, ThomLive può analizzare le possibili evoluzioni dei giorni successivi, fino a circa sette giorni complessivi.
+If you open a location's weather details and the available forecast for the next 24 hours contains no Thom Index value below 21, ThomLive can explore possible weather developments over the following days, within a total forecast horizon of approximately seven days.
 
-La funzione è disponibile nei dettagli della partenza, dei comuni e delle frazioni. Si attiva soltanto quando apri il dettaglio e sono disponibili dati sufficienti.
+This feature is available in the details of your starting location, municipalities and smaller settlements. It is only activated when you open the relevant details and sufficient forecast data is available.
 
-### Come funziona la previsione Ensemble
+### How ensemble forecasting works
 
-ThomLive utilizza l'Ensemble API di Open-Meteo e il modello DWD ICON EPS seamless. Un ensemble comprende diversi scenari meteorologici (chiamati *membri*) prodotti dallo stesso sistema previsionale.
+ThomLive uses the Open-Meteo Ensemble API and the DWD ICON EPS seamless model. An ensemble consists of multiple weather scenarios, known as *members*, produced by the same forecasting system.
 
-Per ciascuno scenario l'app cerca, dopo le prime 24 ore, una finestra di almeno **due ore consecutive con Thom inferiore a 21**.
+For each scenario, the app looks beyond the initial 24 hours for a period of at least **two consecutive hours with a Thom Index below 21**.
 
-Il risultato distingue:
+The result distinguishes between:
 
-- **Consenso sul ritorno:** quanti membri prevedono almeno una finestra sotto soglia.
-- **Accordo temporale:** quanti membri collocano l'inizio della finestra nello stesso intervallo di 12 ore.
-- **Finestra più condivisa:** il periodo in cui si concentra il maggior numero di scenari favorevoli.
-- **Prima possibilità:** il ritorno più anticipato previsto da almeno uno dei membri.
+- **Agreement on the return of relief:** how many members forecast at least one qualifying period below the threshold.
+- **Timing agreement:** how many members place the start of that period within the same 12-hour window.
+- **Most widely supported window:** the period in which the largest number of favourable scenarios are concentrated.
+- **Earliest possibility:** the earliest return below the threshold predicted by at least one member.
 
-Ad esempio, se 28 membri su 40 prevedono un ritorno sotto soglia, il consenso è del 70%. Questo non significa che tutti prevedano il miglioramento nello stesso giorno, né che esista una probabilità scientificamente calibrata del 70%.
+For example, if 28 out of 40 members forecast a return below the threshold, the agreement is 70%. This does not mean they all predict relief on the same day, nor does it represent a scientifically calibrated 70% probability.
 
-### Interpretare il segnale
+### Interpreting the signal
 
-| Quota dei membri favorevoli | Indicazione |
+| Share of favourable members | Interpretation |
 | --- | --- |
-| 0% | Nessun segnale al momento |
-| Maggiore di 0% e inferiore al 25% | Segnale debole |
-| Dal 25% a meno del 50% | Segnale emergente |
-| Dal 50% a meno del 70% | Ritorno possibile |
-| Dal 70% | Segnale diffuso |
+| 0% | No signal at present |
+| Above 0% and below 25% | Weak signal |
+| 25% to below 50% | Emerging signal |
+| 50% to below 70% | Possible return of relief |
+| 70% and above | Widespread signal |
 
-Anche i segnali deboli vengono mostrati, con la necessaria prudenza. L'assenza di un segnale non dimostra che il caldo continuerà sicuramente per tutto il periodo.
+Even weak signals are displayed, with appropriate caution. The absence of a signal does not establish that hot conditions will definitely persist throughout the forecast period.
 
-Quando sono disponibili osservazioni precedenti realmente differenti e confrontabili, ThomLive indica inoltre se il segnale è **in consolidamento**, **sostanzialmente stabile** oppure **in indebolimento**. Un semplice aggiornamento della cache non viene contato come una nuova previsione.
+When genuinely distinct and comparable previous forecasts are available, ThomLive also indicates whether the signal is **strengthening**, **broadly stable** or **weakening**. Simply refreshing cached data does not count as a new forecast.
 
-## Installazione su smartphone e computer
+## Installing ThomLive on your device
 
-- **Android:** apri ThomLive nel browser e seleziona **Installa app**, se disponibile, oppure cerca l'opzione di installazione nel menu del browser.
-- **iPhone e iPad:** apri ThomLive in Safari, tocca **Condividi** e scegli **Aggiungi alla schermata Home**.
-- **Computer:** utilizza l'opzione di installazione disponibile nei browser compatibili con le PWA.
+- **Android:** open ThomLive in your browser and select the install option, if available, or look for it in the browser menu.
+- **iPhone and iPad:** open ThomLive in Safari, tap **Share**, then select **Add to Home Screen**.
+- **Desktop:** use the installation option provided by a compatible browser.
 
-Quando è disponibile una nuova versione, l'app può mostrare un avviso con il pulsante **Aggiorna**.
+When a new version becomes available, the app may display an update notification with an update button.
 
-ThomLive è disponibile in italiano, inglese, francese, tedesco, spagnolo, portoghese e greco.
+ThomLive is available in English, Italian, French, German, Spanish, Portuguese and Greek.
 
-## Connessione, dati salvati e privacy
+## Connectivity, saved data and privacy
 
-Per ottenere nuove previsioni, classifiche e dati Ensemble è necessaria una connessione Internet. Offline, l'app può riaprire l'interfaccia e mostrare i risultati precedentemente salvati compatibili con la località e il raggio richiesti. I dati salvati non sono previsioni aggiornate: controlla sempre l'orario indicato.
+An internet connection is required to retrieve new forecasts, rankings and ensemble data. When offline, the app may reopen its interface and display previously saved results matching the requested location and search radius. Saved data is not an up-to-date forecast: always check the displayed timestamp.
 
-La geolocalizzazione è facoltativa. Puoi cercare manualmente una località senza autorizzare l'accesso alla posizione del dispositivo. Le ricerche basate sulla posizione precisa del dispositivo non vengono conservate nella cache persistente del browser. Le coordinate necessarie al servizio vengono comunque elaborate per recuperare i dati meteorologici e geografici; le query geografiche sono inviate ai provider cartografici selezionati.
+Geolocation is optional. You can search for a location manually without granting access to your device's position. Searches based on your device's precise location are not retained in the browser's persistent cache. Coordinates required to provide the service are nevertheless processed to retrieve weather and geographical data; geographical queries are sent to the selected mapping providers.
 
-In caso di indisponibilità dei servizi geografici, il meteo della partenza può rimanere accessibile, se il servizio meteorologico funziona. Il pulsante **Riprova classifica**, quando disponibile, permette di ritentare senza dover ricaricare tutto.
+If geographical services are temporarily unavailable, weather information for your starting location can remain accessible, provided the weather service is working. When available, the ranking retry button allows you to try again without reloading everything.
 
-## Fonti e limiti dei risultati
+## Data sources and limitations
 
-- [OpenStreetMap](https://www.openstreetmap.org/copyright) — dati geografici e cartografia. © OpenStreetMap contributors.
-- [Overpass API](https://wiki.openstreetmap.org/wiki/Overpass_API) — ricerca di comuni e località mappate.
-- [Open-Meteo](https://open-meteo.com/) — condizioni meteorologiche e previsioni.
-- [Open-Meteo Ensemble API](https://open-meteo.com/en/docs/ensemble-api) — scenari previsionali.
-- [Windy Webcams](https://www.windy.com/) — immagini webcam, quando disponibili e abilitate.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) — geographical and mapping data. © OpenStreetMap contributors.
+- [Overpass API](https://wiki.openstreetmap.org/wiki/Overpass_API) — discovery of municipalities and mapped settlements.
+- [Open-Meteo](https://open-meteo.com/) — weather conditions and forecasts.
+- [Open-Meteo Ensemble API](https://open-meteo.com/en/docs/ensemble-api) — ensemble forecast scenarios.
+- [Windy Webcams](https://www.windy.com/) — webcam imagery, when available and enabled.
 
-Le previsioni sono stime modellistiche, non misurazioni garantite sul posto. I dati dei comuni si riferiscono a un punto rappresentativo, preferibilmente al centro amministrativo; non descrivono necessariamente ogni zona del territorio. Le distanze mostrate sono in linea d'aria, non tempi di viaggio. La copertura delle località dipende dai dati disponibili in OpenStreetMap; la classifica può riguardare soltanto una parte dei luoghi trovati, in particolare nelle aree molto dense. I servizi esterni possono essere temporaneamente indisponibili.
+Forecasts are model-based estimates, not guaranteed on-site measurements. Municipal weather data refers to a representative point, preferably the administrative centre, and does not necessarily describe every part of the municipality. Displayed distances are straight-line distances, not travel times. Settlement coverage depends on the geographical data available in OpenStreetMap. Rankings may cover only a subset of the locations identified, especially in densely populated areas. External services may occasionally be unavailable.
 
-**ThomLive è uno strumento informativo e comparativo, non un servizio di allerta meteorologica o un dispositivo medico.** Anche uno score elevato o un Thom sotto 21 non garantiscono condizioni sicure per ogni persona. In caso di caldo intenso consulta le allerte ufficiali e le indicazioni delle autorità competenti.
+**ThomLive is an informational and comparative tool, not a weather warning service or a medical device.** A high score or a Thom Index below 21 does not guarantee safe conditions for every individual. During periods of intense heat, consult official weather warnings and follow the advice of the relevant authorities.
 
 ---
 
-[Apri ThomLive](https://www.fabioparri.it/apps/thomlive/) · [Codice sorgente e segnalazioni su GitHub](https://github.com/fparri/ThomLive)
+[Open ThomLive](https://www.fabioparri.it/apps/thomlive/) · [Source code and issue tracker on GitHub](https://github.com/fparri/ThomLive)
